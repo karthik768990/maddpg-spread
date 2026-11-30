@@ -1,0 +1,11 @@
+# Python 3.12 (tested). Install torch CPU build first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+mpe2==1.2.0
+pettingzoo==1.28.0
+gymnasium==1.4.0
+pygame-ce==2.5.8
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+imageio==2.38.2

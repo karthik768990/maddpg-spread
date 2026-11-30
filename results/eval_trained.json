@@ -1,0 +1,7 @@
+{
+  "policy": "results/checkpoints/final.pt",
+  "episodes": 100,
+  "seed": 12345,
+  "mean_summed_return": -13.0706,
+  "std_summed_return": 4.0482
+}

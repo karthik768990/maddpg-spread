@@ -1,0 +1,74 @@
+{
+  "checkpoint": "results/checkpoints/final.pt",
+  "episodes": 100,
+  "seeds": "1000..1099 (identical for both policies)",
+  "env": "mpe2 simple_spread_v4, N=2, continuous_actions=True, max_cycles=25, Parallel API",
+  "trained_policy": "a_i = mu_i(o_i), deterministic, no exploration noise, critics unused",
+  "random_policy": "a_i ~ Uniform(Box(0,1,(5,))), independent per agent, rng seeded per episode",
+  "maddpg": {
+    "summed_return": {
+      "n": 100,
+      "mean": -13.782,
+      "std": 4.726,
+      "median": -12.9768,
+      "min": -28.2217,
+      "max": -6.1768,
+      "ci95_low": -14.7198,
+      "ci95_high": -12.8443
+    },
+    "return_agent_0_mean": -6.891,
+    "return_agent_1_mean": -6.891,
+    "collision_steps_mean": 0.1,
+    "episodes_with_any_collision": 10,
+    "final_sum_min_dist_mean": 0.2623,
+    "covered_env_0.1_mean": 0.65,
+    "episodes_all_covered_env_0.1": 11,
+    "covered_agent_size_0.15_mean": 1.34
+  },
+  "random": {
+    "summed_return": {
+      "n": 100,
+      "mean": -41.9527,
+      "std": 16.4044,
+      "median": -41.0366,
+      "min": -85.7827,
+      "max": -9.3143,
+      "ci95_low": -45.2076,
+      "ci95_high": -38.6977
+    },
+    "return_agent_0_mean": -20.9763,
+    "return_agent_1_mean": -20.9763,
+    "collision_steps_mean": 0.2,
+    "episodes_with_any_collision": 13,
+    "final_sum_min_dist_mean": 1.6789,
+    "covered_env_0.1_mean": 0.02,
+    "episodes_all_covered_env_0.1": 0,
+    "covered_agent_size_0.15_mean": 0.07
+  },
+  "improvement_over_random": {
+    "absolute_mean_difference": 28.1707,
+    "penalty_reduction_percent": 67.15,
+    "paired_mean_difference": {
+      "n": 100,
+      "mean": 28.1706,
+      "std": 12.8206,
+      "median": 28.6098,
+      "min": -4.6965,
+      "max": 58.165,
+      "ci95_low": 25.6268,
+      "ci95_high": 30.7145
+    },
+    "episodes_trained_better": 99
+  },
+  "training_last_500_episodes": {
+    "note": "episodes during training, WITH exploration noise (sigma=0.05 at the end), training seeds",
+    "n": 500,
+    "mean": -14.0918,
+    "std": 4.9941,
+    "median": -13.1762,
+    "min": -35.9677,
+    "max": -4.1139,
+    "ci95_low": -14.5306,
+    "ci95_high": -13.653
+  }
+}

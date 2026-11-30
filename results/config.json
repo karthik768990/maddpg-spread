@@ -1,0 +1,18 @@
+{
+  "seed": 0,
+  "episodes": 30000,
+  "max_cycles": 25,
+  "lr_actor": 0.01,
+  "lr_critic": 0.01,
+  "gamma": 0.95,
+  "tau": 0.01,
+  "batch_size": 1024,
+  "buffer_size": 1000000,
+  "update_every": 100,
+  "warmup_steps": 25600,
+  "noise_start": 0.3,
+  "noise_end": 0.05,
+  "noise_decay_episodes": 20000,
+  "save_every": 2500,
+  "out_dir": "results"
+}

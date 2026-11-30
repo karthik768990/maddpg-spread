@@ -1,0 +1,7 @@
+{
+  "policy": "random policy",
+  "episodes": 100,
+  "seed": 12345,
+  "mean_summed_return": -39.2801,
+  "std_summed_return": 13.9387
+}

@@ -1,0 +1,13 @@
+# Five-algorithm comparison (draft)
+
+The MADDPG row is mine. The other four rows are a **first pass for the group to correct**.
+
+| Method | What it learns | Target / objective | How it uses data | Prediction / control | On- / off-policy | Agents |
+|---|---|---|---|---|---|---|
+| **SAC** | Two soft Q-critics `Q_1, Q_2`; stochastic policy `π(a\|s)` (squashed Gaussian); temperature `α` | Soft TD target `y = r + γ(1−d)(min_k Q_k'(s',ã') − α log π(ã'\|s'))`, `ã'~π(·\|s')`; actor minimises `E[α log π(ã\|s) − min_k Q_k(s,ã)]` via the reparameterisation trick; `α` tuned toward a target entropy | Replay buffer, random mini-batches | Prediction: twin critic regression. Control: entropy-regularised policy update | Off-policy | Single |
+| **DDPG** | Critic `Q(s,a)`; deterministic actor `μ(s)` | `y = r + γ(1−d)Q'(s', μ'(s'))`, MSE critic loss; actor maximises `Q(s, μ(s))` (deterministic policy gradient); soft target updates | Replay buffer; behaviour = `μ(s)` + exploration noise | Prediction: critic. Control: actor follows `∇_a Q` | Off-policy | Single |
+| **PPO-Clip** | Stochastic policy `π_θ(a\|s)`; value function `V(s)` | Clipped surrogate `E[min(ρA, clip(ρ, 1−ε, 1+ε)A)]`, `ρ = π_θ/π_old`; advantages from GAE over TD residuals `δ = r + γV(s') − V(s)`; value loss `(V − R̂)²` | Fresh rollouts from the current policy, a few epochs of mini-batches, then discarded | Prediction: `V` / GAE. Control: clipped policy step | On-policy | Single |
+| **C51** | Return *distribution* `Z(s,a)` over 51 fixed atoms in `[V_min, V_max]` | Distributional Bellman target `r + γz` for the greedy next action `a* = argmax_a E[Z(s',a)]`, projected onto the atoms; cross-entropy loss | Replay buffer + target network; ε-greedy behaviour | Prediction: distribution of returns. Control: greedy on its mean | Off-policy | Single |
+| **MADDPG** | Per agent i: **centralized** critic `Q_i(x, a_1..a_N)`; **decentralized** deterministic actor `μ_i(o_i)` | `y_i = r_i + γ(1−d)Q_i'(x', μ_1'(o_1'),…,μ_N'(o_N'))`, MSE critic loss; actor maximises `Q_i(x, a_1,…,μ_i(o_i),…,a_N)` (others' actions from buffer); soft target updates | **Joint** replay buffer (all agents' data at the same step, sampled together); Gaussian noise | Prediction: per-agent centralized critics. Control: per-agent DPG | Off-policy | **Multi** (CTDE) |
+
+**Links between them:** DDPG → MADDPG adds joint critic inputs per agent. DDPG → SAC adds a stochastic policy, entropy and twin critics. DQN → C51 learns the whole return distribution instead of its mean. PPO is the only on-policy method of the five and the only one that throws data away after each update.
